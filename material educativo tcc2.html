@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Segurança no Trabalho — Diaristas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde:   #1a7f5a;
+    --laranja: #e07020;
+    --azul:    #1a5f9e;
+    --roxo:    #7b3fa0;
+    --amarelo: #f5c518;
+    --cinza-bg:#f4f4f0;
+    --texto:   #1c1c1c;
+    --branco:  #ffffff;
+    --radius:  1.1rem;
+    --sombra:  0 4px 18px rgba(0,0,0,0.10);
+  }
+
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Nunito',sans-serif;
+    background:var(--cinza-bg);
+    color:var(--texto);
+    font-size:16px;
+    line-height:1.6;
+  }
+
+  /* ── TOPO ── */
+  .topo{
+    background:linear-gradient(135deg,#1a4a2e 0%,#1a7f5a 100%);
+    color:var(--branco);
+    padding:2.2rem 1.4rem 2rem;
+    text-align:center;
+  }
+  .topo .badge{
+    display:inline-block;
+    background:rgba(255,255,255,0.18);
+    border-radius:2rem;
+    padding:.25rem .9rem;
+    font-size:.78rem;
+    font-weight:700;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    margin-bottom:.8rem;
+  }
+  .topo h1{font-size:1.6rem;font-weight:900;line-height:1.25;margin-bottom:.5rem;}
+  .topo p{font-size:.95rem;opacity:.9;max-width:34ch;margin:0 auto;}
+
+  /* ── NAVEGAÇÃO DOS MÓDULOS ── */
+  .nav-modulos{
+    display:flex;
+    overflow-x:auto;
+    gap:.6rem;
+    padding:.9rem 1rem;
+    background:var(--branco);
+    box-shadow:0 2px 8px rgba(0,0,0,.07);
+    position:sticky;top:0;z-index:100;
+    scrollbar-width:none;
+  }
+  .nav-modulos::-webkit-scrollbar{display:none;}
+  .nav-btn{
+    flex-shrink:0;
+    border:none;
+    border-radius:2rem;
+    padding:.42rem 1rem;
+    font-size:.82rem;
+    font-weight:700;
+    font-family:'Nunito',sans-serif;
+    cursor:pointer;
+    transition:all .18s;
+    color:var(--branco);
+  }
+  .nav-btn.m1{background:var(--verde);}
+  .nav-btn.m2{background:var(--laranja);}
+  .nav-btn.m3{background:var(--azul);}
+  .nav-btn.m4{background:var(--roxo);}
+  .nav-btn.ativo{filter:brightness(1.15);box-shadow:0 2px 10px rgba(0,0,0,.18);}
+
+  /* ── CONTAINER PRINCIPAL ── */
+  main{max-width:480px;margin:0 auto;padding:1.2rem 1rem 4rem;}
+
+  /* ── MÓDULO ── */
+  .modulo{
+    background:var(--branco);
+    border-radius:var(--radius);
+    box-shadow:var(--sombra);
+    margin-bottom:1.4rem;
+    overflow:hidden;
+    display:none;
+  }
+  .modulo.ativo{display:block;}
+
+  .mod-header{
+    padding:1.3rem 1.3rem .9rem;
+    display:flex;
+    align-items:center;
+    gap:.85rem;
+  }
+  .mod-icon{font-size:2.1rem;line-height:1;}
+  .mod-header h2{font-size:1.15rem;font-weight:900;line-height:1.2;}
+  .mod-header p{font-size:.82rem;opacity:.75;margin-top:.2rem;}
+
+  .m1 .mod-header{background:linear-gradient(135deg,#d4f0e4,#eafaf3);}
+  .m2 .mod-header{background:linear-gradient(135deg,#fde8d0,#fff4eb);}
+  .m3 .mod-header{background:linear-gradient(135deg,#d0e6fb,#eaf3ff);}
+  .m4 .mod-header{background:linear-gradient(135deg,#ebd5f7,#f7eeff);}
+
+  .mod-body{padding:1.1rem 1.2rem 1.3rem;}
+
+  /* ── CARTÃO DE ITEM ── */
+  .card-item{
+    border-radius:.75rem;
+    padding:.9rem 1rem;
+    margin-bottom:.75rem;
+    font-size:.92rem;
+  }
+  .card-item strong{display:block;font-size:.97rem;font-weight:800;margin-bottom:.25rem;}
+
+  .m1 .card-item{background:#f0fbf5;border-left:4px solid var(--verde);}
+  .m2 .card-item{background:#fff6ee;border-left:4px solid var(--laranja);}
+  .m3 .card-item{background:#edf5ff;border-left:4px solid var(--azul);}
+  .m4 .card-item{background:#f5eeff;border-left:4px solid var(--roxo);}
+
+  /* ── ALERTA PERIGO ── */
+  .alerta{
+    border-radius:.75rem;
+    padding:.85rem 1rem;
+    margin-bottom:.75rem;
+    font-size:.88rem;
+    display:flex;
+    gap:.6rem;
+    align-items:flex-start;
+  }
+  .alerta-icon{font-size:1.3rem;flex-shrink:0;margin-top:.05rem;}
+  .alerta.vermelho{background:#fff0f0;border:1.5px solid #f5a0a0;}
+  .alerta.amarelo{background:#fffbea;border:1.5px solid #f5c518;}
+  .alerta strong{display:block;font-weight:800;margin-bottom:.15rem;}
+
+  /* ── TABELA MISTURAS ── */
+  .tabela-misturas{width:100%;border-collapse:collapse;font-size:.85rem;margin:.5rem 0;}
+  .tabela-misturas th{
+    background:#d32f2f;color:#fff;
+    padding:.5rem .7rem;text-align:left;font-weight:800;
+  }
+  .tabela-misturas td{
+    padding:.45rem .7rem;
+    border-bottom:1px solid #f0d0d0;
+    vertical-align:top;
+  }
+  .tabela-misturas tr:last-child td{border-bottom:none;}
+  .tabela-misturas tr:nth-child(even) td{background:#fff5f5;}
+
+  /* ── CHECKLIST ── */
+  .checklist{list-style:none;margin:.3rem 0;}
+  .checklist li{
+    display:flex;gap:.6rem;align-items:flex-start;
+    padding:.4rem 0;
+    font-size:.91rem;
+    border-bottom:1px solid rgba(0,0,0,.06);
+  }
+  .checklist li:last-child{border-bottom:none;}
+  .check-box{
+    width:22px;height:22px;flex-shrink:0;
+    border-radius:6px;border:2px solid #aaa;
+    cursor:pointer;display:flex;align-items:center;justify-content:center;
+    font-size:14px;color:#fff;margin-top:1px;transition:all .15s;
+  }
+  .check-box.checked{border-color:var(--verde);background:var(--verde);}
+
+  /* ── DADO DESTAQUE ── */
+  .dado-destaque{
+    border-radius:.75rem;
+    padding:.8rem 1rem;
+    margin-bottom:.7rem;
+    display:flex;align-items:center;gap:.8rem;
+    font-size:.88rem;
+  }
+  .dado-num{font-size:1.6rem;font-weight:900;line-height:1;flex-shrink:0;}
+  .m1 .dado-destaque{background:#e8f8ef;} .m1 .dado-num{color:var(--verde);}
+  .m2 .dado-destaque{background:#fff2e5;} .m2 .dado-num{color:var(--laranja);}
+  .m3 .dado-destaque{background:#e8f1fd;} .m3 .dado-num{color:var(--azul);}
+  .m4 .dado-destaque{background:#f0e8ff;} .m4 .dado-num{color:var(--roxo);}
+
+  /* ── SUBTÍTULO SEÇÃO ── */
+  .secao-titulo{
+    font-size:.78rem;font-weight:800;letter-spacing:.07em;
+    text-transform:uppercase;
+    opacity:.55;
+    margin:1.1rem 0 .45rem;
+  }
+
+  /* ── FALA ── */
+  .fala{
+    background:#f8f8f6;
+    border-radius:.7rem;
+    padding:.8rem 1rem;
+    font-size:.88rem;
+    font-style:italic;
+    margin-bottom:.7rem;
+    border-left:3px solid #ccc;
+    color:#444;
+  }
+  .fala span{display:block;font-style:normal;font-size:.78rem;color:#999;margin-top:.3rem;}
+
+  /* ── RODAPÉ ── */
+  footer{
+    text-align:center;
+    padding:1.5rem 1rem 2rem;
+    font-size:.78rem;
+    color:#999;
+    max-width:480px;
+    margin:0 auto;
+  }
+  footer strong{color:#666;}
+</style>
+</head>
+<body>
+
+<!-- TOPO -->
+<header class="topo">
+  <div class="badge">📋 Guia de Segurança</div>
+  <h1>Trabalhar bem<br>começa com se proteger</h1>
+  <p>Material educativo para diaristas — linguagem simples, informação que salva.</p>
+</header>
+
+<!-- NAVEGAÇÃO -->
+<nav class="nav-modulos" role="tablist">
+  <button class="nav-btn m1 ativo" onclick="mostrar(1,this)" role="tab">🦴 Ergonomia</button>
+  <button class="nav-btn m2" onclick="mostrar(2,this)" role="tab">⚗️ Produtos Químicos</button>
+  <button class="nav-btn m3" onclick="mostrar(3,this)" role="tab">🪜 Altura</button>
+  <button class="nav-btn m4" onclick="mostrar(4,this)" role="tab">🧤 EPI</button>
+</nav>
+
+<main>
+
+<!-- ══════════════════════════════════════ MÓDULO 1 ══ -->
+<section class="modulo m1 ativo" id="mod1">
+  <div class="mod-header">
+    <div class="mod-icon">🦴</div>
+    <div>
+      <h2>Ergonomia e Cuidado com o Corpo</h2>
+      <p>Prevenir dores musculares e lesões</p>
+    </div>
+  </div>
+  <div class="mod-body">
+
+    <div class="dado-destaque">
+      <div class="dado-num">90%</div>
+      <div>das diaristas entrevistadas já tiveram sintomas de LER/DORT — dores, tendinite ou problema na coluna.</div>
+    </div>
+
+    <div class="fala">
+      "Trabalho com dor toda semana. Tomo remédio e vou assim mesmo."
+      <span>— Entrevistada E8</span>
+    </div>
+
+    <p class="secao-titulo">⚠️ Sinais de alerta — procure ajuda se sentir:</p>
+    <div class="card-item">
+      <strong>🔴 Dor que não passa</strong>
+      Dor nas costas, ombros, punhos ou joelhos que dura mais de 3 dias, mesmo em repouso.
+    </div>
+    <div class="card-item">
+      <strong>🔴 Formigamento ou dormência</strong>
+      Mãos ou braços adormecidos durante ou após o trabalho — pode ser Síndrome do Túnel do Carpo.
+    </div>
+    <div class="card-item">
+      <strong>🔴 Inchaço nas articulações</strong>
+      Joelhos, cotovelos ou pulsos inchados após o serviço.
+    </div>
+
+    <p class="secao-titulo">✅ O que você pode fazer hoje:</p>
+    <ul class="checklist" id="check1">
+      <li><div class="check-box" onclick="marcar(this)"></div><span>Ao varrer ou passar pano, mantenha as costas eretas — dobre os joelhos, não a coluna.</span></li>
+      <li><div class="check-box" onclick="marcar(this)"></div><span>Para carregar baldes pesados, segure com os dois braços próximos ao corpo.</span></li>
+      <li><div class="check-box" onclick="marcar(this)"></div><span>Faça pelo menos 1 pausa de 10 minutos a cada 2 horas — sentar e alongar os braços e coluna.</span></li>
+      <li><div class="check-box" onclick="marcar(this)"></div><span>Alterne os lados ao esfregar paredes ou superfícies — não sobrecarregue sempre o mesmo braço.</span></li>
+      <li><div class="check-box" onclick="marcar(this)"></div><span>Use cabo longo no rodo e na vassoura para não curvar a coluna desnecessariamente.</span></li>
+    </ul>
+
+    <div class="alerta amarelo" style="margin-top:.9rem;">
+      <div class="alerta-icon">💡</div>
+      <div><strong>Você sabia?</strong> Trabalhar com dor sem tratar pode virar uma lesão definitiva. Você tem direito de buscar atendimento no UBS ou CAPS do seu bairro, mesmo sem plano.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ MÓDULO 2 ══ -->
+<section class="modulo m2" id="mod2">
+  <div class="mod-header">
+    <div class="mod-icon">⚗️</div>
+    <div>
+      <h2>Segurança com Produtos Químicos</h2>
+      <p>O que misturar pode matar</p>
+    </div>
+  </div>
+  <div class="mod-body">
+
+    <div class="dado-destaque">
+      <div class="dado-num">97%</div>
+      <div>das diaristas reconhecem que não têm informação suficiente sobre o uso seguro dos produtos de limpeza.</div>
+    </div>
+
+    <div class="alerta vermelho">
+      <div class="alerta-icon">☠️</div>
+      <div>
+        <strong>NUNCA misture esses produtos:</strong>
+        A reação libera gás tóxico que pode causar queimaduras nos pulmões, desmaio e até morte.
+      </div>
+    </div>
+
+    <table class="tabela-misturas">
+      <thead>
+        <tr><th>❌ Mistura proibida</th><th>⚡ O que causa</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Água sanitária + Vinagre</td><td>Gás cloro — tosse, ardência, sufocamento</td></tr>
+        <tr><td>Água sanitária + Detergente</td><td>Libera cloro — irrita olhos e pulmões</td></tr>
+        <tr><td>Água sanitária + Desinfetante</td><td>Reação química perigosa — náusea e tontura</td></tr>
+        <tr><td>Água sanitária + Multiuso ácido</td><td>Gás tóxico — pode causar queimadura interna</td></tr>
+        <tr><td>Tira-ferrugem + Água sanitária</td><td>Explosão química — risco gravíssimo</td></tr>
+      </tbody>
+    </table>
+
+    <p class="secao-titulo">✅ Pratique sempre:</p>
+    <ul class="checklist">
+      <li><div class="check-box" onclick="marcar(this)"></div><span>Abra portas e janelas <strong>antes</strong> de usar qualquer produto com cheiro forte.</span></li>
+      <li><div class="check-box" onclick="marcar(this)"></div><span>Use luvas de borracha ao manusear produtos de limpeza.</span></li>
+      <li><div class="check-box" onclick="marcar(this)"></div><span>Leia o rótulo antes de usar — procure a palavra "CUIDADO" ou "PERIGO".</span></li>
+      <li><div class="check-box" onclick="marcar(this)"></div><span>Nunca transfira produto para outra embalagem sem rótulo.</span></li>
+      <li><div class="check-box" onclick="marcar(this)"></div><span>Se sentir tontura ou falta de ar, saia do ambiente imediatamente e respire ar fresco.</span></li>
+    </ul>
+
+    <div class="fala">
+      "Certa vez fiquei tonta dentro do banheiro usando o produto. Abri a janela e passou."
+      <span>— Entrevistada E27</span>
+    </div>
+
+    <div class="alerta amarelo">
+      <div class="alerta-icon">🏥</div>
+      <div><strong>Em caso de intoxicação:</strong> Ligue 192 (SAMU) ou vá ao Pronto-Socorro. Diga quais produtos você usou.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ MÓDULO 3 ══ -->
+<section class="modulo m3" id="mod3">
+  <div class="mod-header">
+    <div class="mod-icon">🪜</div>
+    <div>
+      <h2>Trabalho em Altura e Quedas</h2>
+      <p>Subir em cadeira não é frescura — é risco de morte</p>
+    </div>
+  </div>
+  <div class="mod-body">
+
+    <div class="dado-destaque">
+      <div class="dado-num">38,7%</div>
+      <div>das diaristas entrevistadas já sofreram queda durante o trabalho. Mais de 1 a cada 3.</div>
+    </div>
+
+    <div class="fala">
+      "Não tenho como recusar. Se eu recusar ela chama outra. Então subo mesmo sem escada."
+      <span>— Entrevistada E30</span>
+    </div>
+
+    <div class="alerta vermelho">
+      <div class="alerta-icon">🚫</div>
+      <div>
+        <strong>Nunca suba em:</strong>
+        Cadeira, banco, caixa d'água, grade, parapeito de janela ou qualquer superfície improvisada para limpar locais altos.
+      </div>
+    </div>
+
+    <p class="secao-titulo">✅ O que fazer na prática:</p>
+    <ul class="checklist">
+      <li><div class="check-box" onclick="marcar(this)"></div><span>Peça ao cliente uma <strong>escada com degraus</strong> para tarefas em locais altos — é obrigação dele fornecer.</span></li>
+      <li><div class="check-box" onclick="marcar(this)"></div><span>Use sempre calçado fechado com solado antiderrapante — nunca trabalhe de meia ou chinelo.</span></li>
+      <li><div class="check-box" onclick="marcar(this)"></div><span>Seque o chão imediatamente após lavar — avise as pessoas da casa antes de molhar o piso.</span></li>
+      <li><div class="check-box" onclick="marcar(this)"></div><span>Se a tarefa pedir subir acima de 2 metros, você tem o <strong>direito de recusar</strong> sem perder o serviço.</span></li>
+      <li><div class="check-box" onclick="marcar(this)"></div><span>Quando estiver cansada, peça para deixar a tarefa de altura para outro momento — queda com cansaço é mais frequente.</span></li>
+    </ul>
+
+    <div class="card-item">
+      <strong>📖 Você sabia? É lei.</strong>
+      A NR-35 do Ministério do Trabalho determina que qualquer atividade acima de 2 metros é considerada trabalho em altura e exige equipamentos de proteção e planejamento prévio.
+    </div>
+
+    <div class="alerta amarelo">
+      <div class="alerta-icon">💬</div>
+      <div><strong>Como falar com o cliente:</strong> "Preciso de uma escada para fazer essa limpeza com segurança. Posso deixar para quando você tiver o equipamento?"</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ MÓDULO 4 ══ -->
+<section class="modulo m4" id="mod4">
+  <div class="mod-header">
+    <div class="mod-icon">🧤</div>
+    <div>
+      <h2>Equipamentos de Proteção (EPI)</h2>
+      <p>Sua proteção não é luxo — é direito</p>
+    </div>
+  </div>
+  <div class="mod-body">
+
+    <div class="dado-destaque">
+      <div class="dado-num">90%</div>
+      <div>das diaristas nunca receberam nenhum EPI do contratante. A maioria compra com o próprio dinheiro — ou não usa.</div>
+    </div>
+
+    <div class="fala">
+      "Nunca ninguém me falou que eu precisava de proteção pra limpar casa."
+      <span>— Entrevistada E7</span>
+    </div>
+
+    <p class="secao-titulo">🧤 EPIs essenciais para diaristas — e onde comprar:</p>
+
+    <div class="card-item">
+      <strong>🧤 Luva de borracha grossa</strong>
+      Protege contra produtos químicos, fungos e bactérias. Compre em mercado, loja de R$1,99 ou farmácia. Custo médio: R$ 5–12.
+    </div>
+    <div class="card-item">
+      <strong>😷 Máscara descartável tipo PFF1</strong>
+      Protege contra poeira, mofo e vapores de limpeza. Vende em farmácia ou loja de produtos de limpeza. Custo médio: R$ 2–5/unidade.
+    </div>
+    <div class="card-item">
+      <strong>👟 Calçado fechado antiderrapante</strong>
+      Evita quedas em piso molhado. Tênis de borracha já serve. Evite chinelo e meia. Custo médio: R$ 30–60.
+    </div>
+    <div class="card-item">
+      <strong>🥽 Óculos de proteção</strong>
+      Para quando usar produtos que espirram. Custo médio: R$ 8–15 em loja de construção ou ferragens.
+    </div>
+    <div class="card-item">
+      <strong>👕 Avental ou roupa de trabalho</strong>
+      Protege a roupa pessoal de respingos de produto. Um avental plástico simples já resolve. Custo médio: R$ 10–20.
+    </div>
+
+    <div class="alerta amarelo" style="margin-top:.8rem;">
+      <div class="alerta-icon">⚖️</div>
+      <div>
+        <strong>Você tem direito!</strong>
+        Quando há vínculo formal, é obrigação do empregador fornecer os EPIs gratuitamente (NR-6). Se você for informal, exija ao combinar o serviço ou inclua no valor cobrado.
+      </div>
+    </div>
+
+    <p class="secao-titulo">✅ Checklist diária antes de começar o serviço:</p>
+    <ul class="checklist">
+      <li><div class="check-box" onclick="marcar(this)"></div><span>Luvas de borracha na bolsa ✔</span></li>
+      <li><div class="check-box" onclick="marcar(this)"></div><span>Calçado fechado no pé ✔</span></li>
+      <li><div class="check-box" onclick="marcar(this)"></div><span>Máscara disponível ✔</span></li>
+      <li><div class="check-box" onclick="marcar(this)"></div><span>Ambiente ventilado antes de começar ✔</span></li>
+      <li><div class="check-box" onclick="marcar(this)"></div><span>Escada disponível para tarefas em altura ✔</span></li>
+    </ul>
+
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <strong>Material elaborado como produto do Trabalho de Conclusão de Curso (2026)</strong><br>
+  Referências: NR-6, NR-17, NR-35 (MTE); ANVISA; OIT.<br><br>
+  Dúvidas? Fale com o CEREST da sua cidade ou ligue <strong>136</strong> (Saúde).
+</footer>
+
+<script>
+function mostrar(num, btn) {
+  document.querySelectorAll('.modulo').forEach(m => m.classList.remove('ativo'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('ativo'));
+  document.getElementById('mod' + num).classList.add('ativo');
+  btn.classList.add('ativo');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function marcar(el) {
+  el.classList.toggle('checked');
+  el.innerHTML = el.classList.contains('checked') ? '✓' : '';
+}
+</script>
+</body>
+</html>
